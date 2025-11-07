@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipo de Sonido - Evolución Tecnológica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 4.5em;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fdba74 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInLeft 1s ease;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.6em;
+            color: #cbd5e1;
+            animation: fadeInLeft 1s ease 0.2s both;
+            line-height: 1.6;
+        }
+
+        .intro-text {
+            font-size: 1.15em;
+            color: #94a3b8;
+            margin-top: 20px;
+            line-height: 1.8;
+            animation: fadeInLeft 1s ease 0.4s both;
+        }
+
+        .animation-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeInRight 1s ease;
+        }
+
+        .animation-stage {
+            width: 100%;
+            height: 450px;
+            position: relative;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.8));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            border: 2px solid rgba(249, 115, 22, 0.2);
+        }
+
+        .sound-evolution {
+            position: absolute;
+            transition: none;
+        }
+
+        /* Frame 1: Tocadiscos */
+        .turntable {
+            width: 380px;
+            height: 280px;
+        }
+
+        .turntable-base {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #a0522d, #8b4513);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            position: relative;
+            border: 4px solid #654321;
+        }
+
+        .turntable-platter {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, #1a1a1a 30%, #000 100%);
+            border-radius: 50%;
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 8px solid #333;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .turntable-center {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #f97316, #ea580c);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.6);
+        }
+
+        .turntable-arm {
+            width: 120px;
+            height: 15px;
+            background: linear-gradient(90deg, #94a3b8, #64748b);
+            position: absolute;
+            right: 40px;
+            top: 40%;
+            border-radius: 8px;
+            transform: rotate(-35deg);
+            transform-origin: right center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .turntable-needle {
+            width: 30px;
+            height: 3px;
+            background: #e2e8f0;
+            position: absolute;
+            left: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .turntable-controls {
+            position: absolute;
+            right: 30px;
+            bottom: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .turntable-button {
+            width: 35px;
+            height: 35px;
+            background: radial-gradient(circle, #64748b, #334155);
+            border-radius: 50%;
+            border: 3px solid #1e293b;
+        }
+
+        /* Frame 2: Equipo Modular */
+        .modular {
+            width: 400px;
+            height: 320px;
+        }
+
+        .modular-stack {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .modular-unit {
+            width: 100%;
+            background: linear-gradient(145deg, #475569, #334155);
+            border-radius: 8px;
+            padding: 15px 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            border: 2px solid #1e293b;
+            position: relative;
+        }
+
+        .modular-tuner {
+            height: 70px;
+        }
+
+        .tuner-display {
+            width: 60%;
+            height: 30px;
+            background: linear-gradient(90deg, #0f172a, #1e293b);
+            border-radius: 4px;
+            margin: 5px auto;
+            border: 2px solid #0a0f1a;
+            box-shadow: inset 0 2px 10px rgba(249, 115, 22, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f97316;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .modular-cassette {
+            height: 90px;
+        }
+
+        .cassette-deck {
+            width: 80%;
+            height: 50px;
+            background: #0a0a0a;
+            border-radius: 5px;
+            margin: 8px auto;
+            border: 3px solid #1e293b;
+            position: relative;
+        }
+
+        .cassette-window {
+            width: 70%;
+            height: 30px;
+            background: rgba(249, 115, 22, 0.2);
+            border-radius: 3px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px solid #64748b;
+        }
+
+        .modular-amp {
+            height: 100px;
+        }
+
+        .amp-knobs {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+        }
+
+        .amp-knob {
+            width: 45px;
+            height: 45px;
+            background: radial-gradient(circle, #94a3b8, #475569);
+            border-radius: 50%;
+            border: 4px solid #1e293b;
+            position: relative;
+        }
+
+        .knob-line {
+            width: 3px;
+            height: 18px;
+            background: #f97316;
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .modular-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 5px;
+        }
+
+        .mod-button {
+            width: 25px;
+            height: 15px;
+            background: linear-gradient(145deg, #64748b, #334155);
+            border-radius: 3px;
+        }
+
+        /* Frame 3: Minicomponente */
+        .minicomp {
+            width: 420px;
+            height: 260px;
+        }
+
+        .mini-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #334155, #1e293b);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            position: relative;
+            border: 3px solid #0f172a;
+        }
+
+        .mini-display {
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(90deg, #0f172a, #1e293b);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 3px solid #0a0f1a;
+            box-shadow: inset 0 2px 20px rgba(249, 115, 22, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mini-display-text {
+            color: #f97316;
+            font-size: 1.8em;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(249, 115, 22, 0.8);
+            letter-spacing: 3px;
+        }
+
+        .mini-cd-slot {
+            width: 180px;
+            height: 8px;
+            background: #0a0a0a;
+            margin: 15px auto;
+            border-radius: 2px;
+            border: 2px solid #475569;
+        }
+
+        .mini-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .mini-btn {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(145deg, #64748b, #334155);
+            border-radius: 50%;
+            border: 3px solid #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f97316;
+            font-size: 1.2em;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .mini-speakers-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding: 0 20px;
+        }
+
+        .speaker-dot {
+            width: 12px;
+            height: 12px;
+            background: #f97316;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.8);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Frame 4: Soundbar */
+        .soundbar-future {
+            width: 480px;
+            height: 180px;
+        }
+
+        .soundbar-body {
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            position: relative;
+            border: 2px solid #334155;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            justify-content: space-between;
+        }
+
+        .soundbar-grill {
+            width: 60%;
+            height: 50px;
+            background: repeating-linear-gradient(
+                90deg,
+                #0f172a 0px,
+                #0f172a 3px,
+                #1e293b 3px,
+                #1e293b 6px
+            );
+            border-radius: 25px;
+        }
+
+        .soundbar-logo {
+            color: #94a3b8;
+            font-size: 0.9em;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .soundbar-led {
+            width: 8px;
+            height: 8px;
+            background: #f97316;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.9);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .soundbar-sub {
+            width: 120px;
+            height: 150px;
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            position: absolute;
+            bottom: 0;
+            right: 20px;
+            border: 2px solid #334155;
+        }
+
+        .sub-circles {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .sub-circle {
+            width: 90px;
+            height: 90px;
+            border: 3px solid #f97316;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .sub-circle:nth-child(1) {
+            width: 90px;
+            height: 90px;
+        }
+
+        .sub-circle:nth-child(2) {
+            width: 60px;
+            height: 60px;
+        }
+
+        .sub-circle:nth-child(3) {
+            width: 30px;
+            height: 30px;
+            background: #f97316;
+            box-shadow: 0 0 30px rgba(249, 115, 22, 0.8);
+        }
+
+        .frame-info {
+            font-size: 1.3em;
+            color: #f97316;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 20px;
+            min-height: 35px;
+            letter-spacing: 1px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .control-btn {
+            background: linear-gradient(145deg, #f97316, #ea580c);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+            font-weight: 600;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.6);
+            background: linear-gradient(145deg, #fb923c, #f97316);
+        }
+
+        .control-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .play-pause {
+            font-size: 1.5em;
+            padding: 16px 40px;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 50px;
+            border-radius: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #f97316, #fdba74);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        p {
+            font-size: 1.15em;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            color: #cbd5e1;
+        }
+
+        strong {
+            color: #fb923c;
+        }
+
+        .timeline-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .timeline-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 5px solid #f97316;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(249, 115, 22, 0.3);
+            border-left-width: 8px;
+        }
+
+        .year {
+            font-size: 2em;
+            color: #f97316;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .timeline-card p {
+            font-size: 1.05em;
+            color: #94a3b8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            border: 1px solid rgba(249, 115, 22, 0.2);
+        }
+
+        footer p {
+            font-size: 1.2em;
+            color: #94a3b8;
+        }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 1200px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .timeline-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .container { padding: 15px; }
+            .hero-text { padding: 20px; }
+            h1 { font-size: 2.8em; }
+            .subtitle { font-size: 1.3em; }
+            .intro-text { font-size: 1.05em; }
+            
+            .animation-container { padding: 25px; }
+            .animation-stage { height: 360px; }
+            
+            .turntable { width: 300px; height: 220px; }
+            .modular { width: 320px; height: 260px; }
+            .minicomp { width: 340px; height: 220px; }
+            .soundbar-future { width: 380px; height: 160px; }
+            
+            .controls { flex-wrap: wrap; }
+            .play-pause { order: -1; width: 100%; }
+            
+            .timeline-cards { grid-template-columns: 1fr; }
+        }
+
+        @media screen and (max-width: 480px) {
+            h1 { font-size: 2.2em; }
+            .animation-stage { height: 320px; }
+            .turntable { width: 260px; height: 190px; }
+            .modular { width: 280px; height: 230px; }
+            .minicomp { width: 300px; height: 200px; }
+            .soundbar-future { width: 320px; height: 150px; }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <div class="hero-text">
+                <h1>🎵 Equipo de Sonido</h1>
+                <p class="subtitle">La Revolución del Audio Doméstico</p>
+                <p class="intro-text">
+                    Descubre cómo los sistemas de audio han transformado la experiencia 
+                    musical en nuestros hogares, desde los icónicos tocadiscos hasta 
+                    los modernos soundbars inteligentes.
+                </p>
+            </div>
+
+            <div class="animation-container">
+                <div class="animation-stage" id="stage">
+                    <!-- Frame 1: Tocadiscos -->
+                    <div class="sound-evolution turntable" id="frame1">
+                        <div class="turntable-base">
+                            <div class="turntable-platter">
+                                <div class="turntable-center"></div>
+                            </div>
+                            <div class="turntable-arm">
+                                <div class="turntable-needle"></div>
+                            </div>
+                            <div class="turntable-controls">
+                                <div class="turntable-button"></div>
+                                <div class="turntable-button"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frame 2: Equipo Modular -->
+                    <div class="sound-evolution modular" id="frame2" style="display: none;">
+                        <div class="modular-stack">
+                            <div class="modular-unit modular-tuner">
+                                <div class="tuner-display">FM 88.8</div>
+                            </div>
+                            <div class="modular-unit modular-cassette">
+                                <div class="cassette-deck">
+                                    <div class="cassette-window"></div>
+                                </div>
+                                <div class="modular-buttons">
+                                    <div class="mod-button"></div>
+                                    <div class="mod-button"></div>
+                                    <div class="mod-button"></div>
+                                    <div class="mod-button"></div>
+                                </div>
+                            </div>
+                            <div class="modular-unit modular-amp">
+                                <div class="amp-knobs">
+                                    <div class="amp-knob"><div class="knob-line"></div></div>
+                                    <div class="amp-knob"><div class="knob-line"></div></div>
+                                    <div class="amp-knob"><div class="knob-line"></div></div>
+                                    <div class="amp-knob"><div class="knob-line"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frame 3: Minicomponente -->
+                    <div class="sound-evolution minicomp" id="frame3" style="display: none;">
+                        <div class="mini-body">
+                            <div class="mini-display">
+                                <div class="mini-display-text">MP3</div>
+                            </div>
+                            <div class="mini-cd-slot"></div>
+                            <div class="mini-controls">
+                                <div class="mini-btn">⏮</div>
+                                <div class="mini-btn">▶</div>
+                                <div class="mini-btn">⏸</div>
+                                <div class="mini-btn">⏭</div>
+                            </div>
+                            <div class="mini-speakers-indicator">
+                                <div class="speaker-dot"></div>
+                                <div class="speaker-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frame 4: Soundbar -->
+                    <div class="sound-evolution soundbar-future" id="frame4" style="display: none;">
+                        <div class="soundbar-body">
+                            <div class="soundbar-logo">AUDIO</div>
+                            <div class="soundbar-grill"></div>
+                            <div class="soundbar-led"></div>
+                        </div>
+                        <div class="soundbar-sub">
+                            <div class="sub-circles">
+                                <div class="sub-circle"></div>
+                                <div class="sub-circle"></div>
+                                <div class="sub-circle"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="frame-info" id="frameInfo">🎵 1960s - Tocadiscos de Vinilo de Alta Fidelidad</div>
+
+                <div class="controls">
+                    <button class="control-btn" id="prevBtn">⏮️ Anterior</button>
+                    <button class="control-btn play-pause" id="playBtn">▶️ Play</button>
+                    <button class="control-btn" id="nextBtn">Siguiente ⏭️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>¿Qué es un Equipo de Sonido?</h2>
+            <p>
+                Un equipo de sonido es un sistema tecnológico diseñado para reproducir audio de alta calidad 
+                en espacios domésticos. Estos dispositivos han sido fundamentales en transformar la forma en 
+                que las personas disfrutan de la música, permitiendo llevar experiencias sonoras profesionales 
+                al hogar.
+            </p>
+            <p>
+                Desde los primeros tocadiscos que reproducían discos de vinilo hasta los modernos sistemas de 
+                streaming inalámbrico, los equipos de sonido han evolucionado constantemente para ofrecer mejor 
+                calidad, mayor comodidad y nuevas funcionalidades. Cada generación tecnológica ha aportado 
+                innovaciones significativas en términos de fidelidad de audio, tamaño y conectividad.
+            </p>
+        </div>
+
+        <div class="section-card">
+            <h2>Cronología del Audio Doméstico</h2>
+            <div class="timeline-cards">
+                <div class="timeline-card">
+                    <div class="year">1960s</div>
+                    <p>Los tocadiscos de vinilo dominan los hogares. El formato LP permite álbumes completos con calidad hi-fi.</p>
+                </div>
+                <div class="timeline-card">
+                    <div class="year">1970s-80s</div>
+                    <p>Era de los equipos modulares con componentes separados: tuner, cassette deck, amplificador y ecualizador.</p>
+                </div>
+                <div class="timeline-card">
+                    <div class="year">1990s</div>
+                    <p>El CD revoluciona el audio digital. Minicomponentes compactos integran múltiples funciones en un solo aparato.</p>
+                </div>
+                <div class="timeline-card">
+                    <div class="year">2000s</div>
+                    <p>Formato MP3 y conexiones USB transforman el almacenamiento y reproducción de música digital.</p>
+                </div>
+                <div class="timeline-card">
+                    <div class="year">2010s</div>
+                    <p>Bluetooth y WiFi eliminan los cables. Altavoces portátiles y sistemas multiroom se popularizan.</p>
+                </div>
+                <div class="timeline-card">
+                    <div class="year">2020s</div>
+                    <p>Soundbars con Dolby Atmos, streaming en alta resolución y control por voz definen la era actual.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>Impacto Cultural</h2>
+            <p>
+                Los equipos de sonido han sido protagonistas indiscutibles en la historia de la música doméstica. 
+                Han acompañado celebraciones familiares, reuniones con amigos y momentos personales de conexión 
+                con la música. Desde las míticas fiestas con tocadiscos en los años 60 hasta las sesiones de 
+                streaming actuales, estos dispositivos han definido la banda sonora de nuestras vidas.
+            </p>
+            <p>
+                La evolución del audio doméstico también refleja cambios sociales más amplios. La transición de 
+                equipos enormes y costosos a sistemas compactos y accesibles ha democratizado el acceso a audio 
+                de calidad. Hoy, millones de personas pueden disfrutar de experiencias sonoras que antes solo 
+                estaban disponibles en estudios profesionales o salas de conciertos.
+            </p>
+        </div>
+
+        <div class="section-card">
+            <h2>Tecnología Actual</h2>
+            <p>
+                Los sistemas de audio contemporáneos integran las tecnologías más avanzadas:
+            </p>
+            <p>
+                <strong>• Audio Espacial y Dolby Atmos:</strong> Tecnologías que crean experiencias sonoras 
+                tridimensionales inmersivas, con sonido que se mueve alrededor del oyente en todas las direcciones, 
+                incluyendo desde arriba.
+            </p>
+            <p>
+                <strong>• Conectividad Universal:</strong> Bluetooth 5.0, WiFi 6, AirPlay 2 y Chromecast permiten 
+                transmitir audio desde cualquier dispositivo de forma inalámbrica con calidad impecable.
+            </p>
+            <p>
+                <strong>• Hi-Res Audio:</strong> Soporte para formatos de audio en alta resolución que superan 
+                ampliamente la calidad del CD, revelando detalles y matices antes imperceptibles.
+            </p>
+            <p>
+                <strong>• Calibración Automática:</strong> Sistemas inteligentes que analizan la acústica del 
+                espacio mediante micrófonos y ajustan automáticamente el sonido para optimizar la experiencia 
+                en cada ubicación específica.
+            </p>
+            <p>
+                <strong>• Integración Smart Home:</strong> Control por voz mediante Alexa, Google Assistant o 
+                Siri, y sincronización con otros dispositivos inteligentes del hogar para crear ambientes 
+                sonoros completos.
+            </p>
+            <p>
+                <strong>• Sistemas Multiroom:</strong> Capacidad de reproducir música sincronizada en múltiples 
+                habitaciones o contenido diferente en cada espacio, todo controlado desde una sola aplicación.
+            </p>
+        </div>
+
+        <footer>
+            <p>🎵 Equipos de Sonido: Más de 60 años llevando música de calidad a los hogares 🔊</p>
+        </footer>
+    </div>
+
+    <script>
+        const frames = [
+            { id: 'frame1', info: '🎵 1960s - Tocadiscos de Vinilo de Alta Fidelidad' },
+            { id: 'frame2', info: '🎵 1980s - Sistema Modular con Tuner, Cassette y Amplificador' },
+            { id: 'frame3', info: '🎵 2000s - Minicomponente Digital con CD y MP3' },
+            { id: 'frame4', info: '🎵 2020s - Soundbar Inteligente con Subwoofer Inalámbrico' }
+        ];
+
+        let currentFrame = 0;
+        let isPlaying = false;
+        let playInterval;
+
+        const frameInfo = document.getElementById('frameInfo');
+        const playBtn = document.getElementById('playBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showFrame(index) {
+            frames.forEach((frame, i) => {
+                const element = document.getElementById(frame.id);
+                element.style.display = i === index ? 'block' : 'none';
+            });
+            frameInfo.textContent = frames[index].info;
+            currentFrame = index;
+        }
+
+        function nextFrame() {
+            currentFrame = (currentFrame + 1) % frames.length;
+            showFrame(currentFrame);
+        }
+
+        function prevFrame() {
+            currentFrame = (currentFrame - 1 + frames.length) % frames.length;
+            showFrame(currentFrame);
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            
+            if (isPlaying) {
+                playBtn.textContent = '⏸️ Pausa';
+                playInterval = setInterval(nextFrame, 2000);
+            } else {
+                playBtn.textContent = '▶️ Play';
+                clearInterval(playInterval);
+            }
+        }
+
+        playBtn.addEventListener('click', togglePlay);
+        nextBtn.addEventListener('click', () => {
+            if (isPlaying) togglePlay();
+            nextFrame();
+        });
+        prevBtn.addEventListener('click', () => {
+            if (isPlaying) togglePlay();
+            prevFrame();
+        });
+
+        // Mostrar el primer frame al cargar
+        showFrame(0);
+    </script>
+</body>
+</html>
